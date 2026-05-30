@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #F7F8FC;
+    color: #111827;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D1D5DB;
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9CA3AF;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface rounded-2xl border border-border shadow-card;
+  }
+  .card-hover {
+    @apply card transition-shadow duration-200 hover:shadow-card-hover;
+  }
+  .btn-primary {
+    @apply bg-accent hover:bg-accent-hover text-white text-sm font-medium px-4 py-2 rounded-xl
+           transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-accent-border focus:ring-offset-2;
+  }
+  .btn-ghost {
+    @apply bg-transparent hover:bg-muted text-gray-600 hover:text-gray-900 text-sm font-medium
+           px-3 py-2 rounded-xl transition-all duration-150 focus:outline-none;
+  }
+  .input {
+    @apply w-full bg-muted border border-border rounded-xl px-3 py-2 text-sm text-gray-900
+           placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent-border focus:border-accent
+           transition-all duration-150;
+  }
+  .select {
+    @apply input cursor-pointer appearance-none;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-semibold;
+  }
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+           text-gray-500 hover:text-gray-900 hover:bg-muted transition-all duration-150 cursor-pointer;
+  }
+  .sidebar-link-active {
+    @apply sidebar-link bg-accent-light text-accent font-semibold hover:bg-accent-light hover:text-accent;
+  }
+  .section-title {
+    @apply text-lg font-semibold text-gray-900;
+  }
+  .section-sub {
+    @apply text-sm text-gray-500 mt-0.5;
+  }
+  .th {
+    @apply px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider whitespace-nowrap;
+  }
+  .td {
+    @apply px-4 py-3 text-sm text-gray-700 whitespace-nowrap;
+  }
+  .tr-hover {
+    @apply hover:bg-muted transition-colors duration-100 cursor-pointer;
+  }
+}
