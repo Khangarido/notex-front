@@ -3,13 +3,23 @@ import './globals.css';
 import Sidebar from '@/components/layout/Sidebar';
 
 export const metadata: Metadata = {
-  title: 'NoteX — Diploma Defense Dashboard',
-  description: 'Analytics and evaluation platform for diploma defenses',
+  title: 'NoteX — Дипломын хамгаалалтын самбар',
+  description: 'Дипломын хамгаалалтын дүн, аналитик',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="mn" suppressHydrationWarning>
+      <head>
+        {/* Anti-flicker: apply saved/preferred theme before first paint */}
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            var t = localStorage.getItem('theme');
+            var pd = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (t === 'dark' || (!t && pd)) document.documentElement.classList.add('dark');
+          } catch(e) {}
+        ` }} />
+      </head>
       <body className="bg-base min-h-screen">
         <div className="flex h-screen overflow-hidden">
           <Sidebar />

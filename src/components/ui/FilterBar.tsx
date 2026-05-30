@@ -25,7 +25,7 @@ export default function FilterBar({
             type="text"
             value={searchValue}
             onChange={e => onSearch(e.target.value)}
-            placeholder={searchPlaceholder || 'Search…'}
+            placeholder={searchPlaceholder || 'Хайх…'}
             className="input pl-9 w-64"
           />
           <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400"
@@ -35,27 +35,19 @@ export default function FilterBar({
         </div>
       )}
       <div className="relative">
-        <select
-          value={year}
-          onChange={e => onYear(e.target.value)}
-          className="select pr-8 pl-3 w-32 appearance-none"
-        >
-          <option value="">All Years</option>
-          {years.map(y => (
-            <option key={y} value={y}>{y}</option>
-          ))}
+        <select value={year} onChange={e => onYear(e.target.value)}
+          className="select pr-8 pl-3 w-36 appearance-none">
+          <option value="">Бүх жил</option>
+          {years.map(y => <option key={y} value={y}>{y}</option>)}
         </select>
         <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" />
       </div>
       <div className="relative">
-        <select
-          value={season}
-          onChange={e => onSeason(e.target.value)}
-          className="select pr-8 pl-3 w-32 appearance-none"
-        >
-          <option value="">All Seasons</option>
-          <option value="WINTER">Өвөл (Winter)</option>
-          <option value="SPRING">Хавар (Spring)</option>
+        <select value={season} onChange={e => onSeason(e.target.value)}
+          className="select pr-8 pl-3 w-36 appearance-none">
+          <option value="">Бүх улирал</option>
+          <option value="WINTER">Өвөл</option>
+          <option value="SPRING">Хавар</option>
         </select>
         <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" />
       </div>

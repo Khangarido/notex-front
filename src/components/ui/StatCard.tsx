@@ -17,22 +17,34 @@ export default function StatCard({ label, value, sub, icon: Icon, accent, trend 
       accent && 'bg-gradient-to-br from-accent to-purple-600 border-0'
     )}>
       <div className="flex items-start justify-between">
-        <p className={clsx('text-xs font-semibold uppercase tracking-wider', accent ? 'text-indigo-200' : 'text-gray-400')}>
+        <p className={clsx(
+          'text-xs font-semibold uppercase tracking-wider',
+          accent ? 'text-indigo-200' : 'text-gray-400 dark:text-gray-500'
+        )}>
           {label}
         </p>
         <div className={clsx(
           'w-9 h-9 rounded-xl flex items-center justify-center',
           accent ? 'bg-white/20' : 'bg-accent-light'
         )}>
-          <Icon className={clsx('w-4.5 h-4.5', accent ? 'text-white' : 'text-accent')} strokeWidth={2} />
+          <Icon
+            className={clsx('w-[18px] h-[18px]', accent ? 'text-white' : 'text-accent')}
+            strokeWidth={2}
+          />
         </div>
       </div>
       <div>
-        <p className={clsx('text-3xl font-bold leading-none', accent ? 'text-white' : 'text-gray-900')}>
+        <p className={clsx(
+          'text-3xl font-bold leading-none',
+          accent ? 'text-white' : 'text-gray-900 dark:text-gray-50'
+        )}>
           {value}
         </p>
         {sub && (
-          <p className={clsx('text-xs mt-1.5', accent ? 'text-indigo-200' : 'text-gray-400')}>
+          <p className={clsx(
+            'text-xs mt-1.5',
+            accent ? 'text-indigo-200' : 'text-gray-400 dark:text-gray-500'
+          )}>
             {sub}
           </p>
         )}

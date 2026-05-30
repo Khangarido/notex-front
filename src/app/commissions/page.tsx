@@ -20,32 +20,24 @@ export default function CommissionsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    api.reference.years().then(setYears).catch(() => {});
-  }, []);
+  useEffect(() => { api.reference.years().then(setYears).catch(() => {}); }, []);
 
   const load = useCallback(async () => {
-    setLoading(true);
-    setError('');
+    setLoading(true); setError('');
     try {
       const data = await api.commissions.list(year || undefined, season || undefined);
       setCommissions(data);
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : 'Failed to load commissions');
-    } finally {
-      setLoading(false);
-    }
+      setError(e instanceof Error ? e.message : 'Комиссын мэдээлэл ачааллахад алдаа гарлаа');
+    } finally { setLoading(false); }
   }, [year, season]);
 
   useEffect(() => { load(); }, [load]);
 
   return (
     <div className="p-6 max-w-6xl mx-auto">
-      <PageHeader title="Commissions" sub={`${commissions.length} commissions`}>
-        <FilterBar
-          year={year} season={season} years={years}
-          onYear={setYear} onSeason={setSeason}
-        />
+      <PageHeader title="Комиссууд" sub={`${commissions.length} комисс`}>
+        <FilterBar year={year} season={season} years={years} onYear={setYear} onSeason={setSeason} />
       </PageHeader>
 
       {error && <div className="mb-4"><ErrorBanner message={error} onRetry={load} /></div>}
@@ -64,32 +56,30 @@ export default function CommissionsPage() {
           ))}
         </div>
       ) : commissions.length === 0 ? (
-        <div className="card"><EmptyState message="No commissions found." /></div>
+        <div className="card"><EmptyState message="Комисс олдсонгүй." /></div>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {commissions.map(c => (
-            <div
-              key={c.id}
-              className="card-hover p-5 cursor-pointer group"
-              onClick={() => router.push(`/commissions/${c.id}`)}
-            >
+            <div key={c.id} className="card-hover p-5 cursor-pointer group"
+              onClick={() => router.push(`/commissions/${c.id}`)}>
               <div className="flex items-start justify-between mb-3">
                 <div className="w-10 h-10 rounded-xl bg-accent-light flex items-center justify-center shrink-0">
                   <Users className="w-5 h-5 text-accent" />
                 </div>
-                <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-accent transition-colors mt-1" />
+                <ChevronRight className="w-4 h-4 text-gray-300 dark:text-gray-600
+                                        group-hover:text-accent transition-colors mt-1" />
               </div>
-              <h3 className="font-semibold text-gray-900 text-sm leading-snug mb-1">{c.name}</h3>
+              <h3 className="font-semibold text-gray-900 dark:text-gray-100 text-sm leading-snug mb-1">
+                {c.name}
+              </h3>
               <div className="flex flex-wrap items-center gap-1.5 mt-2">
-                <span className="inline-flex items-center gap-1 text-[11px] text-gray-400">
+                <span className="inline-flex items-center gap-1 text-[11px] text-gray-400 dark:text-gray-500">
                   <Calendar className="w-3 h-3" /> {c.year}
                 </span>
                 <Badge variant={c.season === 'WINTER' ? 'info' : 'success'} className="text-[10px]">
                   {seasonLabel(c.season)}
                 </Badge>
-                <Badge variant="muted" className="text-[10px]">
-                  {c.totalMembers} members
-                </Badge>
+                <Badge variant="muted" className="text-[10px]">{c.totalMembers} гишүүн</Badge>
               </div>
             </div>
           ))}
